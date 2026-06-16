@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Dream 蛋糕甜點專賣店</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Microsoft JhengHei",sans-serif;
+    background:#fff8f5;
+    color:#333;
+    line-height:1.6;
+}
+
+/* Header */
+header{
+    background:#ff6b81;
+    color:white;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:bold;
+}
+
+/* Hero */
+.hero{
+    height:90vh;
+    background:url('https://images.unsplash.com/photo-1571115764595-644a1f56a55c?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero-box{
+    background:rgba(255,255,255,.9);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.hero h1{
+    color:#e84393;
+    font-size:52px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:20px;
+}
+
+/* Sections */
+section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:40px;
+    color:#e84393;
+}
+
+/* Products */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#ff4757;
+    font-size:24px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#ff6b81;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#ff4757;
+}
+
+/* About */
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+}
+
+.about-text h3{
+    font-size:32px;
+    color:#e84393;
+    margin-bottom:15px;
+}
+
+/* Cart */
+.cart{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.cart ul{
+    list-style:none;
+}
+
+.cart li{
+    padding:10px 0;
+    border-bottom:1px solid #ddd;
+}
+
+.total{
+    margin-top:20px;
+    font-size:26px;
+    color:#ff4757;
+    font-weight:bold;
+}
+
+/* Contact */
+.contact{
+    text-align:center;
+    background:#ffe5ec;
+    border-radius:20px;
+    padding:50px;
+}
+
+.contact p{
+    margin:10px 0;
+}
+
+footer{
+    background:#ff6b81;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:36px;
+}
+
+.about{
+    grid-template-columns:1fr;
+}
+
+nav{
+    display:none;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍰 Sweet Dream</div>
+
+    <nav>
+        <a href="#products">商品</a>
+        <a href="#about">品牌故事</a>
+        <a href="#cart">購物車</a>
+        <a href="#contact">聯絡我們</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-box">
+        <h1>手作幸福甜點</h1>
+        <p>每一口都值得被珍藏</p>
+    </div>
+</section>
+
+<section id="products">
+
+    <div class="section-title">
+        <h2>熱銷商品</h2>
+    </div>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1000&q=80">
+            <div class="card-content">
+                <h3>草莓鮮奶油蛋糕</h3>
+                <p>新鮮草莓與北海道鮮奶油製成。</p>
+                <div class="price">NT$680</div>
+                <button onclick="addCart('草莓鮮奶油蛋糕',680)">加入購物車</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=80">
+            <div class="card-content">
+                <h3>巧克力慕斯蛋糕</h3>
+                <p>濃郁比利時巧克力慕斯。</p>
+                <div class="price">NT$720</div>
+                <button onclick="addCart('巧克力慕斯蛋糕',720)">加入購物車</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1457666134378-6b77915bd5f2?auto=format&fit=crop&w=1000&q=80">
+            <div class="card-content">
+                <h3>藍莓乳酪蛋糕</h3>
+                <p>藍莓果醬搭配濃厚乳酪內餡。</p>
+                <div class="price">NT$750</div>
+                <button onclick="addCart('藍莓乳酪蛋糕',750)">加入購物車</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1000&q=80">
+            <div class="card-content">
+                <h3>馬卡龍禮盒</h3>
+                <p>人氣法式馬卡龍綜合口味。</p>
+                <div class="price">NT$580</div>
+                <button onclick="addCart('馬卡龍禮盒',580)">加入購物車</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=1000&q=80">
+            <div class="card-content">
+                <h3>提拉米蘇</h3>
+                <p>經典義式咖啡與馬斯卡彭起司。</p>
+                <div class="price">NT$520</div>
+                <button onclick="addCart('提拉米蘇',520)">加入購物車</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1481391032119-d89fee407e44?auto=format&fit=crop&w=1000&q=80">
+            <div class="card-content">
+                <h3>水果塔</h3>
+                <p>當季水果與香草卡士達醬。</p>
+                <div class="price">NT$450</div>
+                <button onclick="addCart('水果塔',450)">加入購物車</button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="about">
+
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1200&q=80">
+
+        <div class="about-text">
+            <h3>品牌故事</h3>
+
+            <p>
+                Sweet Dream 堅持選用天然食材、
+                新鮮水果與進口乳製品，
+                由專業甜點師每日手工製作。
+                無論是生日派對、下午茶聚會，
+                或是送禮需求，
+                都能找到最適合的幸福滋味。
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="cart">
+
+    <div class="section-title">
+        <h2>購物車</h2>
+    </div>
+
+    <div class="cart">
+
+        <ul id="cartList"></ul>
+
+        <div class="total">
+            總金額：NT$ <span id="total">0</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <div class="contact">
+
+        <h2>聯絡我們</h2>
+
+        <p>📍 台中市西屯區甜點大道88號</p>
+        <p>☎ 04-1234-5678</p>
+        <p>✉ service@sweetdream.com</p>
+        <p>🕒 10:00 - 21:00</p>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Sweet Dream Cake Shop All Rights Reserved
+</footer>
+
+<script>
+
+let total = 0;
+
+function addCart(name,price){
+
+    let li = document.createElement("li");
+
+    li.textContent = name + " - NT$" + price;
+
+    document.getElementById("cartList").appendChild(li);
+
+    total += price;
+
+    document.getElementById("total").innerText = total;
+}
+
+</script>
+
+</body>
+</html>
